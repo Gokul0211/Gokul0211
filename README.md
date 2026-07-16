@@ -65,7 +65,7 @@ Static analysis for GitHub Actions / GitLab CI. Scanned 254 workflows across 20 
 ### `$ cat stack.txt`
 
 <p align="center">
-  <img src="https://skillicons.dev/icons?i=python,java,c,bash,linux,git,github,docker,aws,azure,vscode&theme=dark" />
+  <img src="https://skillicons.dev/icons?i=python,java,c,js,ts,bash,linux,kali,git,github,docker,aws,azure,graphql,vscode&theme=dark" />
 </p>
 
 <p align="center">
@@ -116,6 +116,10 @@ Static analysis for GitHub Actions / GitLab CI. Scanned 254 workflows across 20 
 
 <p align="center">
   <img src="https://github-readme-streak-stats.herokuapp.com/?user=Gokul0211&theme=merko&hide_border=true" />
+</p>
+
+<p align="center">
+  <img src="https://img.shields.io/badge/LeetCode-Solving_Daily-000000?style=for-the-badge">
 </p>
 
 ---
