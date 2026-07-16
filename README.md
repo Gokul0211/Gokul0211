@@ -110,15 +110,9 @@ Static analysis for GitHub Actions / GitLab CI. Scanned 254 workflows across 20 
 | Certification | Status |
 |---|---|
 | BSCP — Burp Suite Certified Practitioner | In Progress |
-| CPTS — HTB Certified Penetration Testing Specialist | Planned — Aug–Sep 2026 |
 | SC-500 — Azure Security | Planned — Oct 2026 |
 
 ---
-
-<p align="center">
-  <img height="165" src="https://github-readme-stats.vercel.app/api?username=Gokul0211&show_icons=true&theme=merko&hide_border=true" />
-  <img height="165" src="https://github-readme-stats.vercel.app/api/top-langs/?username=Gokul0211&layout=compact&theme=merko&hide_border=true" />
-</p>
 
 <p align="center">
   <img src="https://github-readme-streak-stats.herokuapp.com/?user=Gokul0211&theme=merko&hide_border=true" />
