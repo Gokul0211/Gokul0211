@@ -5,8 +5,8 @@
 </p>
 
 <p align="center">
-  <a href="https://www.linkedin.com/in/gokul-iyer-6b1a59202/"><img src="https://img.shields.io/badge/LinkedIn-000000?style=for-the-badge&logo=linkedin&logoColor=39FF14"></a>
-  <a href="mailto:gokuliyer11@gmail.com"><img src="https://img.shields.io/badge/Email-000000?style=for-the-badge&logo=gmail&logoColor=39FF14"></a>
+  <a href="https://www.linkedin.com/in/gokul-iyer-6b1a59202/"><img src="https://img.shields.io/badge/LinkedIn-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white"></a>
+  <a href="mailto:gokuliyer11@gmail.com"><img src="https://img.shields.io/badge/Email-39FF14?style=for-the-badge&logo=gmail&logoColor=000000"></a>
 </p>
 
 <p align="center">
@@ -68,28 +68,34 @@ Static analysis for GitHub Actions / GitLab CI. Scanned 254 workflows across 20 
   <img src="https://skillicons.dev/icons?i=python,java,c,js,ts,bash,linux,kali,git,github,docker,aws,azure,graphql,vscode&theme=dark" />
 </p>
 
+<p align="center"><sub><b>OFFENSIVE / RECON</b></sub></p>
 <p align="center">
-  <img src="https://img.shields.io/badge/Burp_Suite_Pro-000000?style=for-the-badge">
-  <img src="https://img.shields.io/badge/Nmap-000000?style=for-the-badge">
-  <img src="https://img.shields.io/badge/Metasploit-000000?style=for-the-badge">
-  <img src="https://img.shields.io/badge/Nuclei-000000?style=for-the-badge">
-  <img src="https://img.shields.io/badge/SQLMap-000000?style=for-the-badge">
-  <img src="https://img.shields.io/badge/Subfinder-000000?style=for-the-badge">
-  <img src="https://img.shields.io/badge/FFUF-000000?style=for-the-badge">
-  <img src="https://img.shields.io/badge/Wireshark-000000?style=for-the-badge">
-  <img src="https://img.shields.io/badge/OWASP_ZAP-000000?style=for-the-badge">
-  <img src="https://img.shields.io/badge/Katana-000000?style=for-the-badge">
-  <img src="https://img.shields.io/badge/Postman-000000?style=for-the-badge">
-  <img src="https://img.shields.io/badge/Semgrep-000000?style=for-the-badge">
+  <img src="https://img.shields.io/badge/Burp_Suite_Pro-FF6633?style=for-the-badge">
+  <img src="https://img.shields.io/badge/Nmap-4680C2?style=for-the-badge">
+  <img src="https://img.shields.io/badge/Metasploit-E2231A?style=for-the-badge">
+  <img src="https://img.shields.io/badge/Nuclei-8957E5?style=for-the-badge">
+  <img src="https://img.shields.io/badge/SQLMap-FF8C00?style=for-the-badge">
+  <img src="https://img.shields.io/badge/Subfinder-00BFA6?style=for-the-badge">
+  <img src="https://img.shields.io/badge/FFUF-FFD23F?style=for-the-badge">
 </p>
 
+<p align="center"><sub><b>ANALYSIS / VALIDATION</b></sub></p>
 <p align="center">
-  <img src="https://img.shields.io/badge/NumPy-000000?style=for-the-badge">
-  <img src="https://img.shields.io/badge/Pandas-000000?style=for-the-badge">
-  <img src="https://img.shields.io/badge/SQLAlchemy-000000?style=for-the-badge">
-  <img src="https://img.shields.io/badge/Requests-000000?style=for-the-badge">
-  <img src="https://img.shields.io/badge/Playwright-000000?style=for-the-badge">
-  <img src="https://img.shields.io/badge/JSON-000000?style=for-the-badge">
+  <img src="https://img.shields.io/badge/Wireshark-1679A7?style=for-the-badge&logo=wireshark&logoColor=white">
+  <img src="https://img.shields.io/badge/OWASP_ZAP-FF6600?style=for-the-badge">
+  <img src="https://img.shields.io/badge/Katana-DC143C?style=for-the-badge">
+  <img src="https://img.shields.io/badge/Postman-FF6C37?style=for-the-badge&logo=postman&logoColor=white">
+  <img src="https://img.shields.io/badge/Semgrep-0F7B6C?style=for-the-badge">
+</p>
+
+<p align="center"><sub><b>PYTHON / DATA</b></sub></p>
+<p align="center">
+  <img src="https://img.shields.io/badge/NumPy-013243?style=for-the-badge&logo=numpy&logoColor=white">
+  <img src="https://img.shields.io/badge/Pandas-150458?style=for-the-badge&logo=pandas&logoColor=white">
+  <img src="https://img.shields.io/badge/SQLAlchemy-D71F00?style=for-the-badge">
+  <img src="https://img.shields.io/badge/Requests-2CA5E0?style=for-the-badge">
+  <img src="https://img.shields.io/badge/Playwright-2EAD33?style=for-the-badge&logo=playwright&logoColor=white">
+  <img src="https://img.shields.io/badge/JSON-8A2BE2?style=for-the-badge">
 </p>
 
 ---
@@ -115,11 +121,11 @@ Static analysis for GitHub Actions / GitLab CI. Scanned 254 workflows across 20 
 ---
 
 <p align="center">
-  <img src="https://github-readme-streak-stats.herokuapp.com/?user=Gokul0211&theme=merko&hide_border=true" />
+  <img src="https://github-readme-streak-stats.herokuapp.com/?user=Gokul0211&hide_border=true&background=0D1117&ring=39FF14&fire=39FF14&currStreakLabel=39FF14&sideLabels=C9D1D9&currStreakNum=FFFFFF&sideNums=FFFFFF&dates=8B949E" />
 </p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/LeetCode-Solving_Daily-000000?style=for-the-badge">
+  <img src="https://img.shields.io/badge/LeetCode-Solving_Daily-39FF14?style=for-the-badge&logo=leetcode&logoColor=000000">
 </p>
 
 ---
