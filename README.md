@@ -1,8 +1,12 @@
 <img src="./assets/hero.svg" width="100%" alt="Gokul Iyer">
 
-Hey, I'm Gokul, a computer engineering student in Mumbai. I hunt bugs, build security tools and break my own stuff. All with permission.
+Hey, I'm Gokul. I study computer engineering in Mumbai, and I'm usually in Burp, resending the same request until it does something it shouldn't.
 
-<a href="https://bugcrowd.com/h/GokulthechosenOne"><img src="./assets/icon-bugcrowd.svg" width="20" height="20" alt="" align="top"></a> <a href="https://bugcrowd.com/h/GokulthechosenOne">Bugcrowd</a> &nbsp;&nbsp; <a href="https://www.linkedin.com/in/gokul-iyer-6b1a59202/"><img src="./assets/icon-linkedin.svg" width="20" height="20" alt="" align="top"></a> <a href="https://www.linkedin.com/in/gokul-iyer-6b1a59202/">LinkedIn</a> &nbsp;&nbsp; <a href="mailto:gokuliyer11@gmail.com"><img src="./assets/icon-gmail.svg" width="20" height="20" alt="" align="top"></a> <a href="mailto:gokuliyer11@gmail.com">Email</a>
+I like web apps, the APIs nobody documented, and AI agents, which will do almost anything if you ask the right way. When I get tired of finding something by hand, I write a tool for it. Then I try to break the tool.
+
+All of it in scope, all of it with permission.
+
+<a href="https://www.linkedin.com/in/gokul-iyer-6b1a59202/"><img src="./assets/icon-linkedin.svg" width="20" height="20" alt="" align="top"></a> <a href="https://www.linkedin.com/in/gokul-iyer-6b1a59202/">LinkedIn</a> &nbsp;&nbsp; <a href="mailto:gokuliyer11@gmail.com"><img src="./assets/icon-gmail.svg" width="20" height="20" alt="" align="top"></a> <a href="mailto:gokuliyer11@gmail.com">Email</a>
 
 ## Things I've built
 
