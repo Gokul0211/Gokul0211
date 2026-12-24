@@ -20,7 +20,7 @@ BODY = TTFont(F + "ROCCB___.TTF")     # Rockwell Condensed Bold
 TITLE = TTFont(F + "BOOKOSB.TTF")     # Bookman Old Style Bold
 WALL = [TTFont(F + f) for f in ("BERNHC.TTF", "LTYPEB.TTF", "ROCCB___.TTF", "FRAHVIT.TTF", "BOOKOSB.TTF", "FRAHVIT.TTF")]
 
-K, W, RED, YEL, BLUE, LIT, ORANGE = "#000", "#fff", "#c4161c", "#f2c81c", "#15558f", "#4a97d6", "#f29a1f"
+K, W, RED, YEL, BLUE, LIT, ORANGE, PINK = "#000", "#fff", "#c4161c", "#f2c81c", "#15558f", "#4a97d6", "#f29a1f", "#b3207f"
 STILL = "@media (prefers-reduced-motion:reduce){*{animation:none!important}}"
 
 
@@ -64,6 +64,7 @@ def trace(mask):
 def avatar():
     """(whole silhouette, the lit areas inside it)"""
     im = Image.open(HERE / "avatar.jpg").convert("L")
+    im.paste(255, (332, 74, 364, 136))  # drop the small lines beside the hand, they clash with text
     ink = np.asarray(im) < 128
     flood = Image.fromarray(np.where(ink, 0, 255).astype("uint8")).copy()  # fromarray is read-only, floodfill would silently do nothing
     for corner in ((0, 0), (459, 0)):
@@ -86,10 +87,10 @@ pin your actions. rotate your keys.|trust nothing that ends in .min.js
 
 def wall(top, bottom):
     """Scattered lines of mixed type. Each glyph is defined once and reused, to keep the file small."""
-    rnd, defs, out, y, i = random.Random(7), {}, "", top + 14, 0
-    while y < bottom + 10:
+    rnd, defs, out, y, i = random.Random(7), {}, "", top + 25, 0
+    while y < bottom:
         f = i % len(WALL)
-        font, size = WALL[f], rnd.choice((25, 28, 31)) - (4 if f in (1, 4) else 0)
+        font, size = WALL[f], rnd.choice((24, 26, 28)) - (4 if f in (1, 4) else 0)
         cmap, glyphs, upm = font.getBestCmap(), font.getGlyphSet(), font["head"].unitsPerEm
         track, x, row = upm * (.16 if f in (0, 2) else .02), rnd.randint(-160, 60) * upm / size, ""
         n = i * 3
@@ -106,7 +107,7 @@ def wall(top, bottom):
             x += rnd.randint(50, 190) * upm / size
             n += 1
         out += f'<g class="d{i % 2}" style="animation-duration:{36 + i * 7 % 25}s"><g transform="translate(0 {y:.0f}) scale({size / upm:.5f} {-size / upm:.5f})">{row}</g></g>'
-        y += rnd.choice((20, 26, 30))
+        y += 29
         i += 1
     return "".join(f'<path id="{i}" d="{d}"/>' for i, d in defs.values()), out
 
@@ -131,15 +132,15 @@ def label(s, x, y):
 def hero():
     body, lit = avatar()
     top, bottom = 58, 392
-    defs, lines = wall(top, 268)
+    defs, lines = wall(top, 262)
     boxes, x = "", 40
     for s in ("SECURITY", "MUMBAI"):
         b, x = label(s, round(x), 14)
         boxes += b
-    name = f'<g transform="translate(34 384) scale(.62 1)" stroke="{K}" stroke-width="5" stroke-linejoin="round">{text("GOKUL IYER", 0, 0, 172, K, TITLE)}</g>'
+    name = f'<g transform="translate(34 384) scale(.62 1)" stroke="{K}" stroke-width="5" stroke-linejoin="round">{text("GOKUL IYER", 0, 0, 165, K, TITLE, track=10)}</g>'
     save("hero", 1200, 420, "Gokul Iyer", f"""<defs>{defs}<clipPath id="c"><rect y="{top}" width="1200" height="{bottom - top}"/></clipPath></defs>
 <rect width="1200" height="420" fill="{K}"/><g clip-path="url(#c)"><rect y="{top}" width="1200" height="{bottom - top}" fill="{BLUE}"/>{lines}
-<g class="n">{name}</g><path fill="{BLUE}" d="{specks(0, top, 760, bottom - top, 1500)}"/></g><g class="b">{boxes}</g>
+<g class="f"><path transform="translate(690 6) scale(1.3)" d="{body}" stroke="{BLUE}" stroke-width="9"/></g><g class="n">{name}</g><path fill="{BLUE}" d="{specks(0, 266, 790, bottom - 266, 700)}"/></g><g class="b">{boxes}</g>
 <clipPath id="v"><rect width="1200" height="{bottom}"/></clipPath><g clip-path="url(#v)"><g class="f"><g transform="translate(690 6) scale(1.3)"><path d="{body}"/><path fill="{LIT}" d="{lit}"/></g></g></g>""",
          """.d0{animation:d 40s linear infinite alternate}.d1{animation:d 40s linear infinite alternate-reverse}@keyframes d{to{transform:translateX(-150px)}}
 .f{animation:f .7s cubic-bezier(.2,.8,.2,1) .5s backwards}@keyframes f{from{transform:translateY(420px)}}
@@ -147,81 +148,124 @@ def hero():
 .b{animation:b .01s 1.3s backwards}@keyframes b{from{opacity:0}}""")
 
 
-def tile(name, bg, x, label, art, css):
-    """620x400 illustration; x is the left edge of the visible area."""
-    (OUT / f"{name}.svg").write_text(
-        f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="{x} 0 620 400" width="620" height="400" role="img" aria-label="{label}">'
-        f'<style>{css}{STILL}</style><rect x="{x}" width="620" height="400" fill="{bg}"/>{art}</svg>', encoding="utf8")
+def scene(name, label, bg, art, css=""):
+    save(name, 1200, 340, label, f'<clipPath id="z"><rect width="1200" height="340"/></clipPath><g clip-path="url(#z)"><rect width="1200" height="340" fill="{bg}"/>{art}</g>', css)
+
+
+def person(scale, x, y, lit):
+    body, light = avatar()
+    return f'<g transform="translate({x} {y}) scale({scale})"><path d="{body}"/><path fill="{lit}" d="{light}"/></g>'
 
 
 def dida():
-    # five nested D's: the project's own logo, with one attack stopped at each layer
-    art, css, cy = "", "", 200
+    # someone calm in the middle of five walls (the D from the project logo) while knives stop at each one
+    cx, cy, dark, art, css = 560, 190, "#8d0d13", "", ""
     for i in range(5):
-        r = 160 - 30 * i
-        art += f'<path class="r r{i}" d="M{880 - r} {cy - r}H880A{r} {r} 0 0 1 880 {cy + r}H{880 - r}Z" fill="none" stroke="{K}" stroke-width="13"/>'
-    art += f'<rect x="864" y="184" width="32" height="32" fill="{YEL}"/>'
-    for i, (order, a) in enumerate(((0, -38), (2, 24), (1, -14), (4, 0), (3, 42))):
-        r, t = 160 - 30 * order + 8, i * 1.4
-        art += (f'<g transform="rotate({a} 880 {cy}) translate({880 + r} {cy})"><path class="a" style="animation-delay:{t}s" '
-                f'd="M0 0L26 -13V-5H92V5H26V13Z" fill="{YEL}"/></g>')
-        css += f".r{order}{{animation-delay:{t}s}}"
-    css = (".a{animation:hit 7s cubic-bezier(.5,0,1,1) infinite backwards}.r{animation:ring 7s infinite}" + css +
-           f"@keyframes hit{{0%{{transform:translateX(420px)}}9%,92%{{transform:none;opacity:1}}98%,100%{{transform:none;opacity:0}}}}"
-           f"@keyframes ring{{0%,8%{{stroke:{K}}}9%,13%{{stroke:{YEL}}}20%{{stroke:{K}}}}}")
-    tile("dida", RED, 630, "Five nested layers, each stopping an attack", art, css)
+        r = 460 - 82 * i
+        art += f'<path class="r r{i}" d="M{cx - r} {cy - r}H{cx}A{r} {r} 0 0 1 {cx} {cy + r}H{cx - r}Z" fill="{RED if i % 2 else dark}" stroke="{K}" stroke-width="7"/>'
+    art += person(.66, 398, 40, "#f4574e")
+    knife = "M0 0L58 -11L66 -11V-17H74V-8H122Q130 0 122 8H74V17H66V9L58 9Z"
+    for i, (wall, a) in enumerate(((0, -14), (2, 13), (1, 3), (3, -21), (0, 17))):
+        r, t = 460 - 82 * wall, i * 1.3
+        art += (f'<g transform="rotate({a} {cx} {cy}) translate({cx + r - 10} {cy})"><g class="k" style="animation-delay:{t:.1f}s"><path d="{knife}"/>'
+                f'<path d="M4 -1L58 -8V-1Z" fill="{YEL}"/></g></g>')
+        css += f".r{wall}{{animation-delay:{t:.1f}s}}"
+    scene("dida", "A person standing calmly behind five walls while knives stop at each one", RED, art,
+          ".k{animation:k 8s cubic-bezier(.5,0,1,1) infinite backwards}.r{animation:r 8s infinite}" + css +
+          f"@keyframes k{{0%{{transform:translateX(760px)}}7%,92%{{transform:none;opacity:1}}97%,100%{{transform:none;opacity:0}}}}@keyframes r{{0%,6.5%{{stroke:{K}}}7%,9%{{stroke:{YEL}}}14%{{stroke:{K}}}}}")
 
 
 def shadow():
-    # black text on black: only the moving torch beam makes the endpoints visible
-    paths = [("/api/v2/orders", 610, 62), ("/graphql", 960, 84), ("/internal/flags", 690, 132), ("/auth/refresh", 960, 178), ("/admin/export", 610, 204),
-             ("wss://live", 850, 262), ("/users/{id}", 620, 320), ("/debug", 1060, 268)]
-    art = (f'<clipPath id="c"><rect x="580" width="620" height="400"/></clipPath><g clip-path="url(#c)">'
-           f'<path class="b" d="M1200 400L330 150L660 -290Z" fill="{YEL}"/>' + "".join(text(p, x, y, 46, K) for p, x, y in paths) +
-           f'</g>')
-    tile("shadow-endpoints", K, 580, "A torch beam revealing hidden API paths", art,
-         ".b{transform-origin:1200px 400px;animation:sweep 9s ease-in-out infinite alternate}@keyframes sweep{from{transform:rotate(-24deg)}to{transform:rotate(38deg)}}")
+    # black text on black: only the light from the glasses makes the endpoints visible
+    rows = (("/api/v2/orders", "/internal/flags", "/graphql"), ("wss://live/feed", "/auth/refresh", "/debug"), ("/admin/export", "/users/{id}/notes", "/v1/keys"),
+            ("/graphql?query=", "/staging/login", "/cart/undo"), ("/.env.json", "/api/internal/users", "/beta"))
+    art = f'<path class="b" d="M330 158L1500 -190V480Z" fill="{YEL}"/>'
+    for i, row in enumerate(rows):
+        x = 600 - i % 2 * 70
+        for t in row:
+            f = WALL[(i * 2 + len(t)) % 5]
+            art += text(t, x, 66 + i * 60, 40, K, f)
+            x += sum(f.getGlyphSet()[f.getBestCmap()[ord(c)]].width for c in t) * 40 / f["head"].unitsPerEm + 46
+    scene("shadow-endpoints", "Light from a pair of glasses revealing hidden API paths in the dark", K, art + person(1.3, 0, -22, YEL),
+          ".b{transform-origin:330px 158px;animation:b 10s ease-in-out infinite alternate}@keyframes b{from{transform:rotate(-9deg)}to{transform:rotate(9deg)}}")
 
 
 def vigil():
-    # an eye reads each line as it is written and strikes the bad one
-    rows = [(0, 190), (34, 150), (34, 205), (68, 150), (34, 120), (0, 90)]
-    art = f'<rect x="920" y="48" width="280" height="352" fill="{K}"/>'
-    for i, (dx, w) in enumerate(rows):
-        bad = i == 3
-        art += f'<rect class="{"bad" if bad else "l"}" style="animation-delay:{0 if bad else i * .7}s" x="{952 + dx}" y="{84 + i * 46}" width="{w}" height="18" fill="{ORANGE if bad else LIT}"/>'
-    art += f'<path class="x" d="M1004 231H1188" stroke="{W}" stroke-width="6"/>'
-    art += (f'<clipPath id="e"><path id="lid" d="M584 214Q742 10 900 214Q742 418 584 214Z"/></clipPath><use href="#lid" fill="{LIT}"/><g clip-path="url(#e)"><g class="i"><circle cx="742" cy="214" r="70" fill="{K}"/>'
-            f'<circle cx="764" cy="196" r="18" fill="{LIT}"/></g></g>')
-    tile("vigil", BLUE, 580, "An eye watching code being written and striking one bad line", art,
-         ".l{animation:type 8s steps(12) infinite backwards;transform-box:fill-box}.bad{transform-box:fill-box;animation:bad 8s steps(12) infinite}.x{stroke-dasharray:184;animation:x 8s infinite}.i{animation:look 8s ease-in-out infinite}"
-         "@keyframes type{0%{transform:scaleX(0)}7%,100%{transform:none}}"
-         "@keyframes bad{0%,26%{transform:scaleX(0)}34%,100%{transform:none}}"
-         "@keyframes x{0%,38%{stroke-dashoffset:184}43%,100%{stroke-dashoffset:0}}"
-         "@keyframes look{0%{transform:translate(18px,-26px)}26%,60%{transform:translate(34px,4px)}80%{transform:translate(18px,26px)}100%{transform:translate(18px,-26px)}}")
+    # code reflected in the glasses, the bad line gets struck out
+    hair = "M0 0H1200V120L1150 210L1120 96L1050 168L1010 84L900 150L850 66L760 128L700 58L640 176L590 70L500 138L455 62L350 158L310 80L200 176L160 92L70 236L0 130Z"
+    art, widths = "", (150, 96, 180, 120, 66, 170, 110, 140)
+    for n, x in ((0, 400), (1, 800)):
+        code = ""
+        for k in range(16):
+            w, y = widths[(k + n * 3) % 8], 40 + k * 34
+            bad = k % 8 == 5 - n * 3
+            code += f'<rect x="{x - 104 + k * 5 % 3 * 22}" y="{y}" width="{w}" height="12" fill="{ORANGE if bad else LIT}"/>'
+            if bad:
+                code += f'<path d="M{x - 116} {y + 6}H{x + 110}" stroke="{W}" stroke-width="4"/>'
+        art += (f'<clipPath id="l{n}"><circle cx="{x}" cy="196" r="128"/></clipPath><circle cx="{x}" cy="196" r="128" fill="{BLUE}"/><g clip-path="url(#l{n})">'
+                f'<g class="i"><circle cx="{x}" cy="204" r="62"/></g><g class="c">{code}</g><path d="M{x - 130} 150Q{x} 78 {x + 130} 150V60H{x - 130}Z"/></g>'
+                f'<circle cx="{x}" cy="196" r="128" fill="none" stroke="{K}" stroke-width="17"/>')
+    art += f'<path d="M526 180Q600 138 674 180M272 180L0 128M928 180L1200 128" fill="none" stroke="{K}" stroke-width="17"/><path d="M612 262L628 306L598 312" fill="none" stroke="{K}" stroke-width="8" stroke-linejoin="round" stroke-linecap="round"/>'
+    scene("vigil", "Close-up of a pair of glasses with code reflected in them and one line struck out", LIT, art + f'<path d="{hair}"/>',
+          ".c{animation:c 14s linear infinite}@keyframes c{to{transform:translateY(-272px)}}.i{animation:i 7s ease-in-out infinite}@keyframes i{0%,40%,to{transform:none}50%,90%{transform:translateX(-18px)}}")
 
 
 def cicd():
-    # three pipelines; one stage is unsafe
-    art = f'<g fill="none" stroke="{K}" stroke-width="16"><path d="M720 190H1400"/><path d="M800 190L880 90H1400"/><path d="M800 190L880 290H1400"/></g>'
-    for x, y in ((730, 190), (930, 90), (1100, 90), (930, 190), (1100, 190), (930, 290)):
-        art += f'<circle cx="{x}" cy="{y}" r="28" fill="{YEL}" stroke="{K}" stroke-width="14"/>'
-    art += (f'<circle class="ping" cx="1100" cy="290" r="36" fill="none" stroke="{RED}" stroke-width="10"/><circle cx="1100" cy="290" r="38" fill="{RED}"/>'
-            f'<path d="M1100 268V294M1100 302V312" stroke="{W}" stroke-width="10"/>')
-    for i, p in enumerate(("M730 190H800L880 90H1340", "M730 190H1340", "M730 190H800L880 290H1052")):
-        art += f'<circle class="m" style="offset-path:path(\'{p}\');animation-delay:{i * .5}s" r="13" fill="{RED}"/>'
-    tile("cicd-analyzer", YEL, 680, "A branching pipeline with one unsafe stage", art,
-         ".m{animation:go 4s cubic-bezier(.4,0,.6,1) infinite backwards}@keyframes go{from{offset-distance:0%}80%,to{offset-distance:100%}}"
-         ".ping{transform-origin:1100px 290px;animation:ping 4s infinite}@keyframes ping{0%,85%{transform:none;opacity:0}86%{opacity:1}100%{transform:scale(2);opacity:0}}")
+    # a rail yard at night: three lines in, one of them is broken and the signal catches it
+    vx, vy, dark, lit = 640, 96, "#5a0d42", "#e667b4"
+    rnd, sky, x = random.Random(4), "", 0
+    while x < 1200:
+        w, h = rnd.randint(34, 90), rnd.randint(14, 66)
+        sky += f"M{x} {vy + 2}V{vy - h}H{x + w}V{vy + 2}Z"
+        x += w
+    art = f'<circle cx="860" cy="70" r="54" fill="{lit}"/><rect y="{vy}" width="1200" height="260" fill="{dark}"/><path d="{sky}"/>'
+
+    def at(c, d):  # c: sideways position, d: 0 at the horizon .. 1 at the bottom edge
+        return vx + (c - vx) * d, vy + 244 * d
+    for n, c in enumerate((150, 640, 1130)):
+        d = .05
+        while d < 1.12:
+            (ax, y), (bx, _) = at(c - 118, d), at(c + 118, d)
+            if not (n == 2 and .52 < d < .74):
+                art += f'<path d="M{ax:.0f} {y:.0f}H{bx:.0f}" stroke="{K}" stroke-width="{16 * d:.1f}"/>'
+            d *= 1.17
+        for side in (-72, 72):
+            for a, b in (((0, .52), (.74, 1.1)) if n == 2 else ((0, 1.1),)):
+                (x1, y1), (x2, y2) = at(c + side - 7, a), at(c + side - 7, b)
+                (x3, y3), (x4, y4) = at(c + side + 7, b), at(c + side + 7, a)
+                art += f'<path fill="{lit}" d="M{x1:.1f} {y1:.1f}L{x2:.1f} {y2:.1f}L{x3:.1f} {y3:.1f}L{x4:.1f} {y4:.1f}Z"/>'
+    # train front, drawn at full size around the point where it touches the rails
+    train = (f'<path d="M-100 0V-196Q-100 -236 -60 -236H60Q100 -236 100 -196V0L76 22H-76Z" stroke="{lit}" stroke-width="5"/><path d="M-78 -196H-8V-122H-78ZM8 -196H78V-122H8Z" fill="{lit}"/>'
+             f'<path d="M-46 -222H46V-206H-46Z" fill="{ORANGE}"/><circle cx="-62" cy="-50" r="17" fill="{YEL}"/><circle cx="62" cy="-50" r="17" fill="{YEL}"/>')
+    x, y = at(1130, .4)
+    art += f'<g transform="translate({x:.0f} {y:.0f}) scale(.4)">{train}</g>'
+    x, y = at(150, 1)
+    art += f'<g class="t" style="transform-origin:{vx}px {vy}px"><g transform="translate({x:.0f} {y:.0f})">{train}</g></g>'
+    art += f'<path d="M1078 340V120M1050 60H1106V136H1050Z" stroke="{K}" stroke-width="10"/><circle class="s" cx="1078" cy="82" r="15" fill="{ORANGE}"/><circle cx="1078" cy="115" r="13" fill="{dark}"/>'
+    scene("cicd-analyzer", "A rail yard where a signal has stopped a train before a broken track", PINK, art,
+          ".t{animation:t 7s cubic-bezier(.75,0,.9,.6) infinite}@keyframes t{0%{transform:scale(.04)}70%,to{transform:scale(1.9)}}.s{animation:s 1.2s steps(2) infinite}@keyframes s{from{opacity:1}to{opacity:.1}}")
+
+
+def records():
+    # tools as jazz LPs: flat sleeve, one bold shape, the vinyl slides out
+    crates = ((RED, W, "burpsuite:Burp Suite owasp:OWASP ZAP metasploit:Metasploit wireshark:Wireshark kalilinux:Kali trivy:Trivy"),
+              (YEL, K, "python:Python typescript:TypeScript javascript:JavaScript c:C gnubash:Bash graphql:GraphQL"),
+              (BLUE, W, "playwright:Playwright fastapi:FastAPI flask:Flask nextdotjs:Next.js numpy:NumPy pandas:Pandas"),
+              (PINK, W, "docker:Docker linux:Linux amazonaws:AWS git:Git postman:Postman visualstudiocode:VS Code"))
+    shapes = ("M0 0H96L40 172H0Z", "M0 120H172V60L0 100Z", "M172 0V172H120V0ZM104 0V172H92V0Z", "M172 172A172 172 0 0 0 0 0V172Z", "M0 0H172V34H0ZM0 46H172V54H0Z", "M172 0L0 172H172Z")
+    for bg, fg, items in crates:
+        shade = {RED: "#8d0d13", YEL: "#dd9a12", BLUE: "#0c3963", PINK: "#74104f"}[bg]
+        for i, (n, label) in enumerate(re.findall(r"(\w+):(.+?)(?= \w+:|$)", items)):
+            grooves = "".join(f'<circle cx="136" cy="86" r="{r}" fill="none" stroke="#4a505a" stroke-width="1.5"/>' for r in (78, 68, 58, 48, 38))
+            disc = f'<g class="v" style="animation-delay:{i * .12:.2f}s"><g class="q"><circle cx="136" cy="86" r="79" fill="#23272e"/>{grooves}<path d="M136 86L196 36A78 78 0 0 1 211 64Z" fill="#7a828e"/><path d="M136 86L76 136A78 78 0 0 1 61 108Z" fill="#7a828e"/><circle cx="136" cy="86" r="26" fill="{bg}"/><circle cx="136" cy="86" r="4"/></g></g>'
+            save(f"lp-{n}", 220, 172, label, f'{disc}<rect width="172" height="172" fill="{bg}"/><path d="{shapes[i]}" fill="{shade}"/>{icon(n, 46, 28, 80, fg)}{text(label, 86, 152, 31, fg, anchor="middle")}',
+                 ".v{animation:v .7s cubic-bezier(.2,.8,.2,1) backwards}@keyframes v{from{transform:translateX(-46px)}}.q{transform-origin:136px 86px;animation:q 6s linear infinite}@keyframes q{to{transform:rotate(1turn)}}")
 
 
 def logos():
-    for bg, fg, names in ((RED, W, "burpsuite owasp metasploit wireshark kalilinux trivy"), (YEL, K, "python typescript javascript c gnubash graphql"),
-                          (BLUE, W, "playwright fastapi flask nextdotjs numpy pandas"), (K, W, "docker linux amazonaws git postman visualstudiocode"),
-                          (BLUE, W, "linkedin"), (YEL, K, "gmail")):
-        for n in names.split():
-            save(f"icon-{n}", 96, 96, n, f'<rect width="96" height="96" fill="{bg}"/>{icon(n, 20, 20, 56, fg)}')
+    for bg, fg, n in ((BLUE, W, "linkedin"), (YEL, K, "gmail")):
+        save(f"icon-{n}", 96, 96, n, f'<rect width="96" height="96" fill="{bg}"/>{icon(n, 20, 20, 56, fg)}')
 
 
-for f in (hero, dida, shadow, vigil, cicd, logos):
+for f in (hero, dida, shadow, vigil, cicd, records, logos):
     f()
