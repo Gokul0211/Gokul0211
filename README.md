@@ -10,7 +10,7 @@ All of it in scope, all of it with permission.
 
 ## Things I've built
 
-<a href="https://github.com/Gokul0211/Defense-in-Depth-Architecture-for-Secure-Conversational-AI"><img src="./assets/dida.svg" width="100%" alt="A person standing calmly behind five walls while knives stop at each one"></a>
+<a href="https://github.com/Gokul0211/Defense-in-Depth-Architecture-for-Secure-Conversational-AI"><img src="./assets/dida.svg" width="100%" alt="A one-eyed robot core in space inside five ring gates, with missiles bursting on the rings"></a>
 
 ### [DIDA](https://github.com/Gokul0211/Defense-in-Depth-Architecture-for-Secure-Conversational-AI)
 
@@ -18,13 +18,13 @@ Five layers of checks around an AI agent: the prompt, the documents it reads, th
 
 In the last full run it blocked 58 of 59 attacks and none of the 529 normal requests.
 
-<a href="https://github.com/Gokul0211/Shadow-Endpoints"><img src="./assets/shadow-endpoints.svg" width="100%" alt="Light from a pair of glasses revealing hidden API paths in the dark"></a>
+<a href="https://github.com/Gokul0211/Shadow-Endpoints"><img src="./assets/shadow-endpoints.svg" width="100%" alt="A small spaceship sweeping a searchlight over a dark city, revealing hidden API paths"></a>
 
 ### [Shadow Endpoints](https://github.com/Gokul0211/Shadow-Endpoints)
 
 Finds API endpoints that single-page apps build at runtime, so grepping the JavaScript misses them. It reads the code, unpacks source maps, then watches the app in a real browser.
 
-<a href="https://github.com/Gokul0211/Vigil"><img src="./assets/vigil.svg" width="100%" alt="Close-up of a pair of glasses with code reflected in them and one line struck out"></a>
+<a href="https://github.com/Gokul0211/Vigil"><img src="./assets/vigil.svg" width="100%" alt="A sniper scope moving over code and shooting out the line password = &quot;hunter2&quot;"></a>
 
 ### [Vigil](https://github.com/Gokul0211/Vigil)
 
